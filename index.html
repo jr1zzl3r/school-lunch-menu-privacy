@@ -21,7 +21,7 @@
 <body>
 <header><div>
   <h1>School Lunch Menu</h1>
-  <p>Privacy Policy · Effective December 8, 2026</p>
+  <p>Privacy Policy · Updated December 14, 2026</p>
 </div></header>
 <main>
   <p>This Privacy Policy explains how the School Lunch Menu Alexa skill (“the Skill”) handles information when you use it.</p>
@@ -34,16 +34,17 @@
   <p>The Skill retrieves publicly available menu information from the TenKites menu website for the Charles Wright Academy Middle School dining area. The Skill uses the requested date to retrieve and read the corresponding menu.</p>
 
   <h2>Storage and logs</h2>
-  <p>The Skill is hosted using Amazon Web Services (AWS) Lambda. AWS may process operational information to run the Skill and maintain service reliability. Diagnostic logs may be retained in AWS CloudWatch for troubleshooting and security. The operator should configure logs to exclude full Alexa request bodies, access tokens, and personal identifiers, and should periodically review and delete unnecessary logs. The Skill is not designed to build user profiles or retain menu-request histories.</p>
+  <p>The Skill runs on AWS Lambda and uses AWS DynamoDB to cache school menu content by menu date. Scheduled refreshes retrieve menus throughout the day and record when menu content changes. The cache contains menu items and refresh metadata, rather than customer profiles.</p>
+  <p>AWS CloudWatch diagnostic logs record operational information such as requested menu dates, intent names, menu changes, timing and errors. These logs are configured for 90-day retention. The Skill does not intentionally log full Alexa requests, personal identifiers or access tokens. It does not build user profiles or maintain per-user menu histories.</p>
 
   <h2>Sharing</h2>
-  <p>The Skill does not sell personal information or use it for advertising. Menu requests are sent to the menu provider's publicly accessible website to retrieve menu content. Amazon and AWS process information as part of providing Alexa and hosting services, subject to their own privacy terms and policies. The Skill does not otherwise share personal information with third parties.</p>
+  <p>The Skill does not sell personal information or use it for advertising. The Skill retrieves menu content from the menu provider's publicly accessible website using menu dates and school dining identifiers. It does not intentionally forward Alexa account or device identifiers to the menu provider. Amazon and AWS process information as part of providing Alexa and hosting services, subject to their own privacy terms and policies. The Skill does not otherwise share personal information with third parties.</p>
 
   <h2>Children's privacy</h2>
-  <p>The Skill provides menu information and is not designed to collect personal information from children. It does not include chat, social features, purchases, or advertising. Parents and guardians should supervise children's use of Alexa in accordance with Amazon's settings and policies.</p>
+  <p>The Skill provides menu information and is not designed to collect personal information from children. It does not include chat, social features, purchases, advertising, or account linking. Parents and guardians should supervise children's use of Alexa in accordance with Amazon's settings and policies.</p>
 
   <h2>Data security and retention</h2>
-  <p>Reasonable steps should be taken to limit access to the AWS environment and restrict diagnostic logging. Because Alexa and AWS operate the underlying voice and cloud services, their own retention practices may also apply. The Skill operator does not control Amazon's handling of Alexa voice recordings or account data.</p>
+  <p>Diagnostic logs are configured to expire after 90 days. Cached school menu content and refresh metadata may be retained for service operation and menu change analysis. Parents or guardians may contact the developer with privacy questions or requests concerning their child’s information. Because Alexa and AWS operate the underlying voice and cloud services, their own retention practices may also apply. The Skill operator does not control Amazon's handling of Alexa voice recordings or account data.</p>
 
   <h2>Changes to this policy</h2>
   <p>This policy may be updated if the Skill's functionality or data practices change. The effective date above will be revised when material changes are made.</p>
